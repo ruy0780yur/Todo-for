@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My ToDo List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <div class="header-icon">
+        <img class="app-icon" src="image/todo.svg" alt="ToDo">
+      </div>
+      <div>
+        <h1>My ToDo List</h1>
+        <p class="subtitle">毎日のやることを整理しよう。</p>
+      </div>
+    </header>
+
+    <!-- ToDo追加 -->
+    <section class="panel">
+      <h2>新しいToDoを追加</h2>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やること</label>
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="100"
+          placeholder="例：数学の課題を終わらせる"
+          required
+        >
+
+        <label for="category-select">カテゴリー</label>
+        <div class="form-row">
+          <select id="category-select"></select>
+          <button type="submit" class="primary-button">＋ 追加</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- カテゴリー追加 -->
+    <section class="panel category-panel">
+      <h2>カテゴリーを追加</h2>
+      <p class="help-text">
+        自分の使いやすい分類を自由に作成できます。
+      </p>
+
+      <form id="category-form" class="form-row">
+        <input
+          id="category-input"
+          type="text"
+          maxlength="20"
+          placeholder="例：テスト勉強"
+          required
+        >
+        <button type="submit" class="secondary-button">
+          ＋ 分類を追加
+        </button>
+      </form>
+
+      <p id="category-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <!-- ToDo一覧 -->
+    <section class="todo-section">
+      <div class="section-heading">
+        <div>
+          <h2>やることリスト</h2>
+          <p class="help-text">
+            カテゴリーごとに整理して表示します。
+          </p>
+        </div>
+
+        <div class="sort-area">
+          <label for="sort-select">並び替え</label>
+          <select id="sort-select">
+            <option value="created">登録順</option>
+            <option value="name">名前順</option>
+            <option value="incomplete">未完了優先</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="todo-groups" class="todo-groups"></div>
+
+      <p id="empty-message" class="empty-message" hidden>
+        ToDoはまだありません。新しい予定を追加してみましょう！
+      </p>
+    </section>
+
+    <footer>
+      <p>My ToDo List</p>
+      <p>データはこのブラウザに保存されます。</p>
+    </footer>
+
+  </main>
+</body>
+</html>
